@@ -198,7 +198,7 @@ h1 { word-break: break-word; }
 
             <div class="setup-group">
                 <label class="setup-label">祝福语</label>
-                <input type="text" id="greeting-input" class="setup-input" placeholder="Merry Christmas" value="Merry Christmas" maxlength="25">
+                <input type="text" id="greeting-input" class="setup-input" placeholder="Merry Christmas" value="小鑫鑫，Merry Christmas" maxlength="25">
             </div>
 
             <div class="setup-group">
@@ -301,7 +301,15 @@ h1 { word-break: break-word; }
                 document.getElementById('setup-screen').style.display = 'flex';
             }, 800);
         }
-
+// 自动加载内置照片（把下面的文件名改成你上传的照片名）
+        const defaultPhotos = ['./p1.jpg'];
+        defaultPhotos.forEach(src => {
+            const img = new Image();
+            img.src = src;
+            img.onload = () => {
+                userPhotos.push({ src: src, aspect: img.width / img.height });
+            };
+        });
         // --- PHASE 3: SETUP & REVEAL ---
         function handleSetupFiles(input, btnId) {
             const btn = document.getElementById(btnId);
